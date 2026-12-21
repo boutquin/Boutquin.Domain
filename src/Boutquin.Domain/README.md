@@ -1,6 +1,6 @@
 # Boutquin.Domain
 
-Domain-driven design building blocks for .NET 10: entities, results, guard clauses,
+Domain-driven design building blocks for .NET 10 and .NET 11: entities, results, guard clauses,
 strongly typed IDs, value objects, domain exceptions, JSON converters, and small
 utility extensions.
 

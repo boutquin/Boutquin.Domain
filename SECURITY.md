@@ -2,14 +2,12 @@
 
 ## Supported Versions
 
-Version 1.0.x is the next release line and will be supported upon publication.
-Version 0.7.x remains supported.
+Security fixes go into the latest 1.x release.
 
 | Version | Status |
 |---------|--------|
-| 1.0.x   | Supported upon publication |
-| 0.7.x   | Supported |
-| < 0.7   | Unsupported |
+| 1.x     | Supported |
+| < 1.0   | Unsupported |
 
 ## Reporting a Vulnerability
 

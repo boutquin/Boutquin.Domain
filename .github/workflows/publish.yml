@@ -4,10 +4,18 @@ on:
   push:
     tags: ["v*"]
 
+permissions:
+  contents: read
+
 jobs:
   publish:
     name: Publish NuGet packages
+    if: github.repository == 'boutquin/Boutquin.Domain'
     runs-on: ubuntu-latest
+    environment: release # requires approval; also named in the nuget.org trusted-publishing policy
+    permissions:
+      contents: read
+      id-token: write
     env:
       PACKAGE_OUTPUT: ${{ github.workspace }}/artifacts/packages
 
@@ -65,9 +73,21 @@ jobs:
           path: artifacts/packages/
           if-no-files-found: error
 
+      # Trusted publishing: nuget.org exchanges this job's identity for a key that lasts one hour, so it
+      # is requested just before the upload. NUGET_USER is the nuget.org user name, not a key.
+      - name: NuGet login (OIDC to short-lived API key)
+        id: nuget-login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
       - name: Push packages to NuGet
-        run: dotnet nuget push "$PACKAGE_OUTPUT/*.nupkg" --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
+        env:
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push "$PACKAGE_OUTPUT/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
 
       - name: Push symbols to NuGet
         continue-on-error: true
-        run: dotnet nuget push "$PACKAGE_OUTPUT/*.snupkg" --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
+        env:
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push "$PACKAGE_OUTPUT/*.snupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate

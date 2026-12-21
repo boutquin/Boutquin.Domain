@@ -3,7 +3,7 @@
 **Namespace:** `Boutquin.Domain.Converters`
 
 Custom `System.Text.Json` converters for ISO 8601 `DateOnly` values and DateOnly-keyed dictionaries.
-.NET 10 already supports these types; the converters add explicit format and validation policies.
+.NET already supports these types; the converters add explicit format and validation policies.
 
 ## DateOnlyConverter
 
@@ -32,7 +32,7 @@ var json = JsonSerializer.Serialize(new DateOnly(2024, 3, 15), options);
 
 Serializes `Dictionary<DateOnly, TValue>` and `SortedDictionary<DateOnly, TValue>` with ISO 8601 keys and rejects null values on deserialization.
 
-**Why use it:** .NET 10 supports `DateOnly` dictionary keys without this factory. Use the factory when deserialization must reject null values while preserving the requested concrete dictionary type.
+**Why use it:** .NET supports `DateOnly` dictionary keys without this factory. Use the factory when deserialization must reject null values while preserving the requested concrete dictionary type.
 
 Registering the factory alone is sufficient. A separate `DateOnlyConverter` registration is optional.
 Keys are read through the registered DateOnly converter's `ReadAsPropertyName` method, rather than
