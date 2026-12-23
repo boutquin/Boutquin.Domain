@@ -118,4 +118,4 @@ By contributing to Boutquin.Domain, you agree that your contributions will be li
 
 ## Community
 
-Ask questions and share ideas in [GitHub Issues](https://github.com/boutquin/Boutquin.Domain/issues).
+Join our [GitHub Discussions](https://github.com/boutquin/Boutquin.Domain/discussions) to engage with the community, ask questions, and share ideas.
