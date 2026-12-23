@@ -2,15 +2,15 @@
 
 ## Supported target frameworks
 
-Runtime libraries target both .NET 10 and .NET 11. Build with the .NET 11 SDK selected by `global.json`; install both runtimes to run the full test suite. Compiler tooling retains its .NET Standard target. The .NET 11 target uses the latest stable third-party dependencies verified on NuGet.org on November 14, 2026; target-specific pins preserve the .NET 10 dependency contract.
+Every package targets .NET 10 and .NET 11. To build the source, use the .NET 11 SDK selected by `global.json`; install both runtimes to run the full test suite.
 
 ![NuGet](https://img.shields.io/nuget/vpre/Boutquin.Domain?style=for-the-badge) ![License](https://img.shields.io/github/license/boutquin/Boutquin.Domain?style=for-the-badge)
 
-A .NET 10 library family for domain-driven design building blocks, FluentValidation failures, and ASP.NET Core exception handling.
+A .NET library family for domain-driven design building blocks, FluentValidation failures, and ASP.NET Core exception handling.
 
 ## Solution Structure
 
-The solution contains three library projects and a test project:
+The solution contains three library projects, a test project and a package verification tool:
 
 | Project | NuGet Package | Description |
 |---------|---------------|-------------|
@@ -18,6 +18,7 @@ The solution contains three library projects and a test project:
 | **Boutquin.AspNetCore** | [`Boutquin.AspNetCore`](https://www.nuget.org/packages/Boutquin.AspNetCore) | RFC 7807 exception middleware and modular endpoint registration |
 | **Boutquin.Validation** | [`Boutquin.Validation`](https://www.nuget.org/packages/Boutquin.Validation) | FluentValidation integration and `ValidationException` |
 | **UnitTests** (`Boutquin.UnitTests`) | — | xUnit coverage for all three packages |
+| **PackageVerification** (`Boutquin.PackageVerification`) | — | Checks the packed files before a release |
 
 ## Domain Project
 
@@ -43,7 +44,7 @@ The building blocks for Domain-Driven Design:
 - **[StringExtensions](src/Boutquin.Domain/doc/StringExtensions.md)** — `IsNullOrEmpty`, `IsNullOrWhiteSpace`, `ToUpperCaseFirst`, `ToLowerCaseFirst`, `Compare`, `CompareOrdinal`, `Format`.
 - **[DateTimeExtensions](src/Boutquin.Domain/doc/DateTimeExtensions.md)** — `ConvertTimeZone` for converting between time zones.
 - **[EnumExtensions](src/Boutquin.Domain/doc/EnumExtensions.md)** — `GetDescription` for retrieving `[Description]` attribute values.
-- **[ResultExtensions](src/Boutquin.Domain/doc/ResultExtensions.md)** — `Match` methods for functional-style pattern matching on `Result` types.
+- **[ResultExtensions](src/Boutquin.Domain/doc/ResultExtensions.md)** — `Match`, `Map`, `Bind`, `Tap` and `OnFailure`, with async versions of `Match`, `Bind` and `Tap`, for composing `Result` values.
 - **[JsonElementExtensions](src/Boutquin.Domain/doc/JsonElementExtensions.md)** — `ToObject<T>` for deserializing `JsonElement` to typed objects.
 - **[DecimalArrayExtensions](src/Boutquin.Domain/doc/DecimalArrayExtensions.md)** — `Variance` and `StandardDeviation` for decimal arrays.
 
@@ -71,6 +72,12 @@ The building blocks for Domain-Driven Design:
 - **[ValidationException](src/Boutquin.Validation/doc/ValidationException.md)** — Exception wrapping FluentValidation failures with structured error data. Integrates with the middleware to produce grouped error responses.
 
 ## Quick Start
+
+```bash
+dotnet add package Boutquin.Domain
+dotnet add package Boutquin.AspNetCore   # middleware and modules, optional
+dotnet add package Boutquin.Validation   # FluentValidation failures, optional
+```
 
 ```csharp
 // 1. Define a domain entity with a strongly typed ID:

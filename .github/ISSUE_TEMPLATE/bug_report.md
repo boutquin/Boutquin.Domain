@@ -27,9 +27,9 @@ What actually happened. Include error messages or stack traces if applicable.
 ## Environment
 
 - OS: [e.g., Windows 11, macOS 15, Ubuntu 24.04]
-- .NET version: [e.g., .NET 10.0]
+- .NET version: [e.g., .NET 11.0]
 - Package: [Boutquin.Domain | Boutquin.AspNetCore | Boutquin.Validation]
-- Package version: [e.g., 0.7.0]
+- Package version: [e.g., 1.1.0]
 
 ## Additional Context
 

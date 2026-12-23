@@ -19,6 +19,7 @@ Converts a `DateTime` from one time zone to another by first converting to UTC, 
 
 **Exceptions:**
 - `ArgumentNullException` when either time zone ID is null.
+- `ArgumentException` when either time zone ID is blank, or when `dateTime` falls in the hour the source zone skips as daylight saving time starts.
 - `TimeZoneNotFoundException` when either time zone ID is not recognized.
 
 ```csharp

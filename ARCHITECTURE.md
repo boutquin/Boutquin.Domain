@@ -59,17 +59,19 @@ ResultExtensions
   └─ OnFailure                  Side-effect on failure (logging, metrics)
 ```
 
-These compose into pipelines:
+The synchronous methods extend `Result<T>` and compose into pipelines:
 
 ```csharp
-await GetOrder(id)
+return GetOrder(id)
     .Map(order => order.ToDto())
     .Tap(dto => logger.LogInformation("Found order {Id}", dto.Id))
     .OnFailure(error => logger.LogWarning("Order lookup failed: {Code}", error.Code))
-    .MatchAsync(
+    .Match(
         dto => Results.Ok(dto),
         error => Results.Problem(detail: error.Description));
 ```
+
+The `Async` methods extend `Task<Result<T>>` and `ValueTask<Result<T>>`, so they continue from an asynchronous call.
 
 ### Domain Events
 
@@ -96,7 +98,7 @@ Guard
       (Legacy — extracts name from expression tree at runtime)
 ```
 
-Both APIs throw `ArgumentException` subtypes. The `CallerArgumentExpression` API is preferred for new code (zero runtime overhead). The expression-based API exists for backward compatibility.
+Both APIs throw `ArgumentException` or one of its subtypes. The `CallerArgumentExpression` API is preferred for new code (zero runtime overhead). The expression-based API exists for backward compatibility.
 
 `Guard` is a public API. Both the expression-based and `CallerArgumentExpression` families are available to consumers; the latter is normally the better default for new code.
 
@@ -114,6 +116,7 @@ HTTP Request
   │     ├─ ConflictException       → 409 Conflict
   │     ├─ ForbiddenException      → 403 Forbidden
   │     ├─ UnauthorizedException   → 401 Unauthorized
+  │     ├─ other DomainException   → its own StatusCode and Title
   │     └─ (unknown)               → 500 Internal Server Error
   │
   └─ Response: application/problem+json (RFC 7807)
@@ -179,10 +182,12 @@ src/Boutquin.Domain/
   doc/                 Per-component API documentation
 src/Boutquin.AspNetCore/
   CustomExceptionHandlerMiddleware.cs
+  Abstractions/        IModule
   Extensions/          ModuleExtensions
   doc/                 Middleware and module documentation
 src/Boutquin.Validation/
   Exceptions/          FluentValidation error wrapper
   doc/                 Validation documentation
 tests/Boutquin.UnitTests/  xUnit tests with FluentAssertions
+tools/Boutquin.PackageVerification/  Release check of the packed .nupkg files
 ```

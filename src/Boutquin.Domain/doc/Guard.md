@@ -61,7 +61,9 @@ CallerArgumentExpression overload for default value checks.
 
 #### `AgainstNullOrDefault<T>(Expression<Func<T>> valueExpression)`
 
-Checks if the given value is null (for reference types) or default (for value types).
+Checks if the given value is null (for reference types) or default (for value types). A `Nullable<T>` is rejected when it is null or holds the default of `T`.
+
+**Exceptions:** `ArgumentNullException` when null; `ArgumentException` when default.
 
 ### Collection Checks
 
@@ -69,25 +71,25 @@ Checks if the given value is null (for reference types) or default (for value ty
 
 Checks if the given enumerable is null or empty.
 
-**Exceptions:** `ArgumentNullException` when null; `EmptyOrNullCollectionException` when empty.
+**Exceptions:** `ArgumentException` when null or empty.
 
 #### `AgainstEmptyOrNullArray<T>(Expression<Func<T[]>> valueExpression)`
 
 Checks if the given array is null or has zero elements.
 
-**Exceptions:** `ArgumentNullException` when null; `EmptyOrNullArrayException` when empty.
+**Exceptions:** `EmptyOrNullArrayException` when null or empty.
 
 #### `AgainstEmptyOrNullCollection<T>(Expression<Func<ICollection<T>>> collectionExpression)`
 
 Checks if the given collection is null or has zero elements.
 
-**Exceptions:** `ArgumentNullException` when null; `EmptyOrNullCollectionException` when empty.
+**Exceptions:** `EmptyOrNullCollectionException` when null or empty.
 
 #### `AgainstEmptyOrNullDictionary<TKey, TValue>(Expression<Func<IDictionary<TKey, TValue>>> dictionaryExpression)`
 
 Checks if the given dictionary is null or has zero entries.
 
-**Exceptions:** `ArgumentNullException` when null; `EmptyOrNullDictionaryException` when empty.
+**Exceptions:** `EmptyOrNullDictionaryException` when null or empty.
 
 #### `AgainstEmptyOrNullReadOnlyDictionary<TKey, TValue>(Expression<Func<IReadOnlyDictionary<TKey, TValue>>> dictionaryExpression)`
 
@@ -99,7 +101,7 @@ Same as above but for `IReadOnlyDictionary<TKey, TValue>`.
 
 Checks if the given string is null or empty.
 
-**Exceptions:** `ArgumentNullException` when null or empty.
+**Exceptions:** `ArgumentException` when null or empty.
 
 #### `AgainstNullOrEmpty(string? value, [CallerArgumentExpression] string paramName = "")`
 
@@ -109,7 +111,7 @@ CallerArgumentExpression overload for null/empty string checks.
 
 Checks if the given string is null, empty, or consists only of whitespace.
 
-**Exceptions:** `ArgumentNullException` when null, empty, or whitespace.
+**Exceptions:** `ArgumentException` when null, empty, or whitespace.
 
 #### `AgainstNullOrWhiteSpace(string? value, [CallerArgumentExpression] string paramName = "")`
 
@@ -123,15 +125,15 @@ Ensures the string length does not exceed the specified maximum.
 - `valueExpression` (Expression&lt;Func&lt;string&gt;&gt;): An expression returning the string to check.
 - `maxLength` (int): The maximum allowed length (must be > 0).
 
-**Exceptions:** `ArgumentOutOfRangeException` when the string exceeds maxLength.
+**Exceptions:** `ArgumentException` when the string is null; `ArgumentOutOfRangeException` when it exceeds `maxLength` or `maxLength` is not positive.
 
 #### `AgainstNullOrEmptyAndOverflow(Expression<Func<string>> valueExpression, int maxLength)`
 
-Combined check: null/empty + overflow.
+Combined check: null/empty + overflow. Throws `ArgumentException` for the first and `ArgumentOutOfRangeException` for the second.
 
 #### `AgainstNullOrWhiteSpaceAndOverflow(Expression<Func<string>> valueExpression, int maxLength)`
 
-Combined check: null/whitespace + overflow.
+Combined check: null/whitespace + overflow. Throws `ArgumentException` for the first and `ArgumentOutOfRangeException` for the second.
 
 ### Numeric Checks
 
@@ -164,7 +166,7 @@ Checks if the value is within the specified range [min, max], inclusive.
 - `min` (T): Minimum valid value (inclusive).
 - `max` (T): Maximum valid value (inclusive).
 
-**Exceptions:** `ArgumentOutOfRangeException` when outside range.
+**Exceptions:** `ArgumentOutOfRangeException` when outside range; `ArgumentException` when `max` is not greater than `min`.
 
 #### `AgainstOutOfRange<T>(T value, T min, T max, [CallerArgumentExpression] string paramName = "") where T : struct, IComparable<T>`
 
