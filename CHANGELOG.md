@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.1.0] - 2026-12-21
+## [1.1.0] - 2026-12-23
 
 No public API or behaviour changes. Applications on 1.0.x can upgrade without code changes.
 
@@ -20,6 +20,13 @@ No public API or behaviour changes. Applications on 1.0.x can upgrade without co
 - Build with SDK 11.0.101 and SourceLink 11.0.101, and update the test tooling. FluentValidation stays at 12.2.0,
   its latest stable version.
 - Publish to nuget.org with short-lived credentials (trusted publishing) in place of a stored API key.
+
+### Fixed
+
+- The `Guard` guide named the wrong exception types for null and empty strings and collections. It now matches the code:
+  `ArgumentException`, or its `EmptyOrNull…Exception` subtypes.
+- The guides for `Result`, `ResultExtensions` and `JsonElementExtensions` now cover the whole public API, and the
+  pipeline example in `ARCHITECTURE.md` compiles.
 
 ## [1.0.1] - 2026-10-30
 

@@ -19,7 +19,7 @@ The public overload delegates to an `internal` overload that accepts a `Func<Ass
 ```csharp
 public interface IModule
 {
-    IServiceCollection RegisterModule(IServiceCollection builder);
+    IServiceCollection RegisterModule(IServiceCollection services);
     IEndpointRouteBuilder MapEndpoints(IEndpointRouteBuilder endpoints);
 }
 ```

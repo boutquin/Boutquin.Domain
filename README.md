@@ -10,7 +10,7 @@ A .NET library family for domain-driven design building blocks, FluentValidation
 
 ## Solution Structure
 
-The solution contains three library projects and a test project:
+The solution contains three library projects, a test project and a package verification tool:
 
 | Project | NuGet Package | Description |
 |---------|---------------|-------------|
@@ -18,6 +18,7 @@ The solution contains three library projects and a test project:
 | **Boutquin.AspNetCore** | [`Boutquin.AspNetCore`](https://www.nuget.org/packages/Boutquin.AspNetCore) | RFC 7807 exception middleware and modular endpoint registration |
 | **Boutquin.Validation** | [`Boutquin.Validation`](https://www.nuget.org/packages/Boutquin.Validation) | FluentValidation integration and `ValidationException` |
 | **UnitTests** (`Boutquin.UnitTests`) | — | xUnit coverage for all three packages |
+| **PackageVerification** (`Boutquin.PackageVerification`) | — | Checks the packed files before a release |
 
 ## Domain Project
 
@@ -43,7 +44,7 @@ The building blocks for Domain-Driven Design:
 - **[StringExtensions](src/Boutquin.Domain/doc/StringExtensions.md)** — `IsNullOrEmpty`, `IsNullOrWhiteSpace`, `ToUpperCaseFirst`, `ToLowerCaseFirst`, `Compare`, `CompareOrdinal`, `Format`.
 - **[DateTimeExtensions](src/Boutquin.Domain/doc/DateTimeExtensions.md)** — `ConvertTimeZone` for converting between time zones.
 - **[EnumExtensions](src/Boutquin.Domain/doc/EnumExtensions.md)** — `GetDescription` for retrieving `[Description]` attribute values.
-- **[ResultExtensions](src/Boutquin.Domain/doc/ResultExtensions.md)** — `Match` methods for functional-style pattern matching on `Result` types.
+- **[ResultExtensions](src/Boutquin.Domain/doc/ResultExtensions.md)** — `Match`, `Map`, `Bind`, `Tap` and `OnFailure`, with async versions of `Match`, `Bind` and `Tap`, for composing `Result` values.
 - **[JsonElementExtensions](src/Boutquin.Domain/doc/JsonElementExtensions.md)** — `ToObject<T>` for deserializing `JsonElement` to typed objects.
 - **[DecimalArrayExtensions](src/Boutquin.Domain/doc/DecimalArrayExtensions.md)** — `Variance` and `StandardDeviation` for decimal arrays.
 
@@ -71,6 +72,12 @@ The building blocks for Domain-Driven Design:
 - **[ValidationException](src/Boutquin.Validation/doc/ValidationException.md)** — Exception wrapping FluentValidation failures with structured error data. Integrates with the middleware to produce grouped error responses.
 
 ## Quick Start
+
+```bash
+dotnet add package Boutquin.Domain
+dotnet add package Boutquin.AspNetCore   # middleware and modules, optional
+dotnet add package Boutquin.Validation   # FluentValidation failures, optional
+```
 
 ```csharp
 // 1. Define a domain entity with a strongly typed ID:

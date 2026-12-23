@@ -8,8 +8,8 @@
 
 ```csharp
 var price = Currency.USD.Amount(19.99m);
-var tax = price * 1.13m;
-var total = tax + Currency.USD.Amount(5m);
+var priceWithTax = price * 1.13m;
+var total = priceWithTax + Currency.USD.Amount(5m);
 var rounded = Money.Round(total, 2);
 ```
 

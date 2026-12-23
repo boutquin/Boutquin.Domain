@@ -19,6 +19,9 @@ An immutable record representing a domain error with a unique code, human-readab
 - `Error.None` — Represents no error (used internally for successful results).
 - `Error.NullValue` — Represents a null value error (used by `Result.Create`).
 
+**Factory methods**, each taking a code and a description and setting the matching `ErrorType`:
+`BadRequest`, `Unauthorized`, `Forbidden`, `NotFound`, `RequestTimeout`, `Conflict`, `Cancelled` and `InternalServerError`.
+
 ## Result (non-generic)
 
 Represents the outcome of an operation — success or failure — without a return value.
@@ -51,7 +54,7 @@ Creates a failed result with the specified error.
 
 #### `Result.Success<TValue>(TValue value)`
 
-Creates a successful result wrapping the specified value.
+Creates a successful result wrapping the specified value. Throws `ArgumentNullException` for a null value; use `Result.Create` when null is possible.
 
 #### `Result.Failure<TValue>(Error error)`
 
@@ -60,6 +63,10 @@ Creates a failed result for a value-returning operation.
 #### `Result.Create<TValue>(TValue? value)`
 
 Creates a result based on nullability: non-null → success with value; null → failure with `Error.NullValue`.
+
+#### `Result.Cancelled(string code = "Error.Cancellation", string description = "The request was cancelled.")`
+
+Creates a failed result whose error has `ErrorType.Cancelled` (499).
 
 ## Result&lt;TValue&gt;
 
@@ -81,7 +88,11 @@ Internal — instances are created via the static factory methods on `Result`.
 
 #### `implicit operator Result<TValue>(TValue? value)`
 
-Allows returning a value directly from a method with return type `Result<TValue>`. Delegates to `Result.Create`.
+Allows returning a value directly from a method with return type `Result<TValue>`. Delegates to `Result.Create`, so a null value becomes a failure.
+
+#### `implicit operator Result<TValue>(Error error)`
+
+Allows returning an error directly, for example `return Error.NotFound("Order.NotFound", "Order not found");`.
 
 ## Example Usage
 
@@ -112,4 +123,4 @@ public Result<string> GetName() => "Alice"; // implicitly wraps in Success
 
 ## See Also
 
-- [ResultExtensions](ResultExtensions.md) — `Match` methods for pattern matching on results.
+- [ResultExtensions](ResultExtensions.md) — matching, transforming and chaining results.

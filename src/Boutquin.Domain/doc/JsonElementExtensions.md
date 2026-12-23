@@ -19,7 +19,9 @@ Deserializes a `JsonElement` to a strongly-typed object. This is useful when wor
 
 **Returns:** An instance of `T`, or `null` if the element represents a JSON null.
 
-**How it works:** The method writes the `JsonElement` to a buffer using `ArrayBufferWriter<byte>` and `Utf8JsonWriter`, then deserializes from the buffer. This round-trip is necessary because `JsonElement` does not expose a direct deserialization API.
+**Exceptions:** `ArgumentException` when the element's kind is `JsonValueKind.Undefined`, for example `default(JsonElement)`.
+
+**Relation to .NET:** `System.Text.Json` also offers `JsonElement.Deserialize<T>()`. `ToObject<T>` adds the clear error for an undefined element. It copies the element to a buffer first, so prefer `Deserialize<T>()` where allocation matters.
 
 ```csharp
 using var doc = JsonDocument.Parse(jsonString);

@@ -82,7 +82,7 @@ To contribute code to this project, follow these steps:
 
 ### C# Style Guide
 
-- Follow the [Microsoft C# Coding Conventions](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/inside-a-program/coding-conventions).
+- Follow the [Microsoft C# Coding Conventions](https://learn.microsoft.com/dotnet/csharp/fundamentals/coding-style/coding-conventions).
 - Use meaningful names for variables, methods, and classes.
 - Keep methods small and focused.
 - Write comments to explain why code exists, not what it does.
@@ -94,12 +94,14 @@ To contribute code to this project, follow these steps:
 - Follow the [Markdown Guide](https://www.markdownguide.org/basic-syntax/).
 - Use code blocks for code examples.
 - Ensure that documentation is up-to-date with the codebase.
+- Give every public member an XML `<summary>` that says what it means, not just its name or type.
+- Add `<remarks>` to core contracts such as `Entity<TEntityId>` and `Result<TValue>`.
 
 ## Pull Request Process
 
 1. **Ensure your code follows the style guides**: Review the style guides above and ensure your code adheres to them.
 
-2. **Run tests**: Ensure that all existing and new tests pass.
+2. **Run tests**: Ensure that all existing and new tests pass. You need the .NET 11 SDK named in `global.json` and the .NET 10 runtime.
     ```bash
     dotnet test --collect:"XPlat Code Coverage"
     ```
@@ -116,4 +118,4 @@ By contributing to Boutquin.Domain, you agree that your contributions will be li
 
 ## Community
 
-Join our [GitHub Discussions](https://github.com/boutquin/Boutquin.Domain/discussions) to engage with the community, ask questions, and share ideas.
+Ask questions and share ideas in [GitHub Issues](https://github.com/boutquin/Boutquin.Domain/issues).
