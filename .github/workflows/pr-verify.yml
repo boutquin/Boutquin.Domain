@@ -1,26 +1,64 @@
 name: PR Verify
 
+# Every test on Linux: for a pull request, for a commit on main that Main sends here, and for the source of a release. For a
+# change that depends on the system, start this by hand and choose where. In a public repository, where GitHub's runners are
+# free, every run tests on Linux, macOS and Windows.
+
 on:
   pull_request:
     branches: ["main"]
-  push:
-    branches: ["main"]
   workflow_dispatch:
+    inputs:
+      systems:
+        description: Where to test in a private repository (all costs about ten times as much as Linux)
+        type: choice
+        options: [ubuntu-latest, windows-latest, macos-latest, all]
+        default: ubuntu-latest
+  workflow_call:
+    inputs:
+      ref:
+        description: Exact source revision to verify
+        required: false
+        type: string
+      systems:
+        description: "all for a release, otherwise empty"
+        required: false
+        type: string
 
 permissions:
   contents: read
 
+# A newer push to a pull request stops its older run. Every other run has a group of its own, so nothing stops it.
+concurrency:
+  group: pr-verify-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
-    name: PR Verify
-    runs-on: ubuntu-latest
+    name: ${{ matrix.os == 'ubuntu-latest' && 'PR Verify' || format('PR Verify ({0})', matrix.os) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON((inputs.systems == 'all' || !github.event.repository.private) && '["ubuntu-latest", "macos-latest", "windows-latest"]' || format('["{0}"]', inputs.systems || 'ubuntu-latest')) }}
+    defaults:
+      run:
+        shell: bash
     env:
       PACKAGE_OUTPUT: ${{ github.workspace }}/artifacts/packages
       PACKAGE_VERSION: 1.0.0-ci.${{ github.run_id }}.${{ github.run_attempt }}
 
     steps:
+      - name: Unchanged line endings on Windows
+        if: runner.os == 'Windows'
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+
       - uses: actions/checkout@v7.0.1
         with:
+          ref: ${{ inputs.ref || github.sha }}
           fetch-depth: 0 # Full history needed for MinVer
 
       - name: Set up .NET
@@ -37,6 +75,10 @@ jobs:
           key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj', '**/Directory.Build.props', '**/Directory.Packages.props') }}
           restore-keys: |
             ${{ runner.os }}-nuget-
+
+      - name: Decisions about hosted runs
+        if: runner.os == 'Linux'
+        run: python3 -m unittest discover -s eng/tests
 
       - name: dotnet restore
         run: dotnet restore
@@ -57,11 +99,12 @@ jobs:
       - name: Upload coverage
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: coverage-report
+          name: coverage-report-${{ matrix.os }}
           path: coverage/
         if: always()
 
       - name: dotnet format
+        if: runner.os == 'Linux'
         run: dotnet format -v detailed --verify-no-changes --no-restore
 
       - name: Pack and verify packages

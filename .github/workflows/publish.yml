@@ -8,10 +8,21 @@ permissions:
   contents: read
 
 jobs:
+  # Free here, because this repository is public.
+  three-systems:
+    name: Linux, macOS and Windows
+    if: github.repository == 'boutquin/Boutquin.Domain'
+    uses: ./.github/workflows/pr-verify.yml
+    with:
+      ref: ${{ github.sha }}
+      systems: all
+
   publish:
     name: Publish NuGet packages
     if: github.repository == 'boutquin/Boutquin.Domain'
+    needs: three-systems
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     environment: release # requires approval; also named in the nuget.org trusted-publishing policy
     permissions:
       contents: read
